@@ -1,12 +1,17 @@
 # QC Skill
 
-Bộ skill hỗ trợ QC/QA cho [Claude](https://claude.ai) và Claude Code.
+Bộ skill hỗ trợ QC/QA (game mobile) cho [Claude](https://claude.ai) và Claude Code: lên checklist từ tài liệu, chạy test trên thiết bị thật, kiểm tra tracking Firebase, log/close bug Jira, đồng bộ bug lên checklist và soạn report status build.
 
 ## Skill hiện có
 
 | Skill | Mô tả |
 |---|---|
-| [`device-test-runner`](skills/device-test-runner/SKILL.md) | Chạy checklist test trên thiết bị Android thật qua mobile MCP + `adb`: thao tác, chụp evidence (screenshot, screenrecord, logcat), ghi kết quả `PASSED` / `FAILED` / `BLOCKED` / `NOT TEST` / `N/A` ra file để đồng bộ lên Google Sheet và log bug Jira. |
+| [`qc-assistant`](skills/qc-assistant/SKILL.md) | Trợ lý QC dựa trên tài liệu dự án (SRS, PRD, Jira, Confluence, Figma): lên checklist/test case, tra cứu yêu cầu, xác định bug và severity/priority, báo cáo status, dựng tracker release. Kèm script xuất checklist ra Google Sheets/xlsx. |
+| [`device-test-runner`](skills/device-test-runner/SKILL.md) | Chạy checklist trên thiết bị Android thật qua mobile MCP + `adb`, chụp evidence và ghi kết quả `PASSED` / `FAILED` / `BLOCKED` / `NOT TEST` / `N/A` ra file. |
+| [`firebase-event-playtest`](skills/firebase-event-playtest/SKILL.md) | Playtest và kiểm tra Firebase Analytics event trên máy thật, kiểm chứng 3 lớp (game, logcat, DebugView) và điền kết quả vào checklist event. |
+| [`jira-bug-manager`](skills/jira-bug-manager/SKILL.md) | Tạo bug và close bug trên Jira (nhiều dự án) qua connector Atlassian, luôn xác nhận trước khi ghi. |
+| [`jira-bug-checklist-sync`](skills/jira-bug-checklist-sync/SKILL.md) | Đối chiếu bug Jira với checklist Google Sheet: điền kết quả + bug key, bổ sung case cho bug chưa có case. |
+| [`build-status-report`](skills/build-status-report/SKILL.md) | Soạn report status build dạng tin nhắn Slack từ Jira + checklist Google Sheet. |
 
 ## Cấu trúc repo
 
@@ -14,11 +19,15 @@ Bộ skill hỗ trợ QC/QA cho [Claude](https://claude.ai) và Claude Code.
 QC_Skill/
 ├── README.md
 └── skills/
-    └── device-test-runner/
-        └── SKILL.md
+    ├── qc-assistant/            (SKILL.md, references/, scripts/)
+    ├── device-test-runner/
+    ├── firebase-event-playtest/
+    ├── jira-bug-manager/        (SKILL.md, references/projects.md)
+    ├── jira-bug-checklist-sync/
+    └── build-status-report/
 ```
 
-Mỗi skill là một thư mục có file `SKILL.md` (phần đầu file gồm `name` và `description`, phần sau là hướng dẫn cho Claude).
+Mỗi skill là một thư mục có file `SKILL.md` (phần đầu gồm `name` và `description`, phần sau là hướng dẫn cho Claude).
 
 ## Cài đặt
 
@@ -26,29 +35,39 @@ Mỗi skill là một thư mục có file `SKILL.md` (phần đầu file gồm `
 
 ```bash
 git clone https://github.com/JamesK1107/QC_Skill.git
-cp -r QC_Skill/skills/device-test-runner ~/.claude/skills/
+cp -r QC_Skill/skills/* ~/.claude/skills/
 ```
 
-Khởi động lại Claude Code, skill sẽ tự kích hoạt khi bạn nói các câu như "chạy test", "run checklist", "chạy round".
+Khởi động lại Claude Code; skill tự kích hoạt theo mô tả (`description`) trong `SKILL.md`.
 
 **Claude.ai**
 
-Nén thư mục skill thành `.zip`, rồi vào Settings → Capabilities → Skills và upload (chỉ dùng được nếu tổ chức của bạn cho phép).
+Nén từng thư mục skill thành `.zip`, rồi vào Settings → Capabilities → Skills và upload (chỉ dùng được nếu tổ chức của bạn cho phép).
 
-## Yêu cầu (device-test-runner)
+## Cần cấu hình trước khi dùng
 
-- Máy tính cài `adb`, điện thoại Android bật USB debugging và kết nối.
-- Mobile MCP server (tuỳ chọn; nếu không có, skill chỉ dùng `adb`).
-- Thư mục làm việc `~/QA/runs/<RUN_ID>/` gồm `cases.csv` (cột `row,id,feature,section,description,expected,platform`). Skill sẽ tạo `results.jsonl`, `evidence/`, `STATUS`.
+Các skill đã được làm chung, không gắn với dự án cụ thể. Chỗ nào có placeholder dạng `<...>` thì bạn thay bằng thông tin của team:
 
-## Tuỳ chỉnh cho dự án của bạn
+| Placeholder | Ý nghĩa | Nằm ở |
+|---|---|---|
+| `<PROJ>` | Project key Jira | `jira-bug-manager`, `jira-bug-checklist-sync`, `build-status-report`, `qc-assistant` |
+| `<CLOUD_ID>`, `<your-site>` | cloudId và tên site Atlassian | như trên, và `jira-bug-manager/references/projects.md` |
+| `<FOLDER_ID>`, `<SHEET_ID>` | Thư mục Drive / file Google Sheet của team | `qc-assistant/references/` |
+| `<PAGE_ID>` | Trang Confluence cha chứa tài liệu dự án | `qc-assistant/SKILL.md` |
+| `~/QA/runs` | Thư mục trao đổi kết quả chạy test | `device-test-runner`, `firebase-event-playtest` |
 
-Các skill trong repo đã được làm chung (không gắn với dự án cụ thể). Khi dùng, bạn nên:
+Nên bắt đầu bằng `jira-bug-manager/references/projects.md`: điền project mặc định, board, workflow.
 
-- Đổi đường dẫn `~/QA/runs` nếu muốn lưu chỗ khác.
-- Bổ sung quy ước riêng của team (package name, tài khoản test, quy tắc ghi bug) vào `SKILL.md`.
-- Không commit token, ID Google Sheet hoặc link nội bộ vào repo.
+## Yêu cầu theo skill
 
-## Đóng góp
+- **Connector Atlassian (Jira/Confluence)**: `jira-bug-manager`, `jira-bug-checklist-sync`, `build-status-report`, `qc-assistant` (tuỳ chọn).
+- **Connector Google Drive / Sheets**: `qc-assistant`, `jira-bug-checklist-sync`, `build-status-report`.
+- **adb + mobile MCP + thiết bị Android**: `device-test-runner`, `firebase-event-playtest`.
+- **Python 3 (+ openpyxl)**: script trong `qc-assistant/scripts/`.
+
+## Lưu ý khi đóng góp
+
+- Không commit token, tài khoản/mật khẩu test, ID Sheet/Drive, link nội bộ hay tên dự án thật.
+- Dùng placeholder `<...>` và ghi rõ trong README nếu thêm placeholder mới.
 
 Mở issue hoặc pull request nếu bạn có đề xuất cải thiện.
