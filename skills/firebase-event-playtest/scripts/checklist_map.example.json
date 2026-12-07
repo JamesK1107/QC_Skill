@@ -1,0 +1,7 @@
+{"tabs":{
+ "Gameplay":{"sheetId":922786221,"event":"B","param":"D","type":"E","value":"F","change":"J","result":"W","note":"X","evidence":"Y","skip_if":[["I","Không dùng"],["A","KHÔNG DÙNG"]]},
+ "Ad Mon":{"sheetId":571289654,"event":"B","param":"D","type":"E","value":"F","change":"J","result":"V","note":"W","evidence":"X","skip_if":[["I","Không dùng"],["A","KHÔNG DÙNG"]]},
+ "Coreloop":{"sheetId":86458205,"event":"B","param":"D","type":"E","value":"F","change":"J","result":"W","note":"X","evidence":"Y","skip_if":[["I","Không dùng"],["A","KHÔNG DÙNG"]]},
+ "Earn-Spend & IAP":{"sheetId":482597217,"event":"B","param":"D","type":"E","value":"F","change":"J","result":"X","note":"Y","evidence":"Z","skip_if":[["I","Không dùng"],["A","KHÔNG DÙNG"]]},
+ "Navigation & Misc":{"sheetId":210999843,"event":"B","param":"D","type":"E","value":"F","change":"J","result":"T","note":"U","evidence":"V","skip_if":[["I","Không dùng"],["A","KHÔNG DÙNG"]]}},
+ "moves":{"Gameplay":{"106":103,"134":131,"162":159,"182":179,"203":200,"233":230,"279":276,"313":310,"330":327,"342":339},"Earn-Spend & IAP":{"62":61,"70":68}}}
