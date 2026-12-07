@@ -1,0 +1,8 @@
+{
+  "name": "qc-skills",
+  "version": "1.0.0",
+  "description": "Bộ skill QC/QA: qc-assistant, firebase-event-playtest, device-test-runner, jira-bug-manager, jira-bug-checklist-sync, build-status-report.",
+  "author": { "name": "JamesK1107" },
+  "repository": "https://github.com/JamesK1107/QC_Skill",
+  "license": "UNLICENSED"
+}

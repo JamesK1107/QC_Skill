@@ -1,0 +1,13 @@
+{
+  "name": "qc-skill",
+  "owner": { "name": "JamesK1107" },
+  "metadata": { "description": "Bộ skill QC/QA dùng chung cho Claude Code và Cowork" },
+  "plugins": [
+    {
+      "name": "qc-skills",
+      "source": "./",
+      "description": "6 skill QC/QA: tạo checklist, playtest Firebase event, chạy test thiết bị, quản lý bug Jira, đồng bộ checklist, báo cáo status build.",
+      "version": "1.0.0"
+    }
+  ]
+}

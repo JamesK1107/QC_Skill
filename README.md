@@ -31,7 +31,20 @@ Mỗi skill là một thư mục có file `SKILL.md` (phần đầu gồm `name`
 
 ## Cài đặt
 
-**Claude Code**
+**Cách khuyến nghị: cài như plugin (Claude Code và Cowork dùng chung một bộ skill)**
+
+Claude Code:
+
+```
+/plugin marketplace add JamesK1107/QC_Skill
+/plugin install qc-skills@qc-skill
+```
+
+Cowork: Customize > Plugins > thêm repo Git làm marketplace (`JamesK1107/QC_Skill`), rồi cài plugin `qc-skills`.
+
+Khi có bản mới trên `main`, cập nhật plugin ở mỗi nơi. Không nên vừa cài plugin vừa copy tay vào `~/.claude/skills` hoặc upload zip, vì sẽ bị trùng tên skill.
+
+**Claude Code (copy thủ công)**
 
 ```bash
 git clone https://github.com/JamesK1107/QC_Skill.git
