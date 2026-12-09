@@ -7,7 +7,7 @@ Bộ skill hỗ trợ QC/QA (game mobile) cho [Claude](https://claude.ai) và Cl
 | Skill | Mô tả |
 |---|---|
 | [`qc-assistant`](skills/qc-assistant/SKILL.md) | Trợ lý QC dựa trên tài liệu dự án (SRS, PRD, Jira, Confluence, Figma): lên checklist/test case, tra cứu yêu cầu, xác định bug và severity/priority, báo cáo status, dựng tracker release. Kèm script xuất checklist ra Google Sheets/xlsx. |
-| [`device-test-runner`](skills/device-test-runner/SKILL.md) | Chạy checklist trên thiết bị Android thật qua mobile MCP + `adb`, chụp evidence và ghi kết quả `PASSED` / `FAILED` / `BLOCKED` / `NOT TEST` / `N/A` ra file. |
+| [`mtd-device-test`](skills/mtd-device-test/SKILL.md) | Test game/app Android trên thiết bị thật qua mobile MCP + `adb`: chạy checklist, smoke test, exploratory test, playtest như user thật, stress test; ghi kết quả `PASSED` / `FAILED` / `BLOCKED` / `NOT TEST` / `N/A` và evidence ra file. |
 | [`firebase-event-playtest`](skills/firebase-event-playtest/SKILL.md) | Playtest và kiểm tra Firebase Analytics event trên máy thật, kiểm chứng 3 lớp (game, logcat, DebugView) và điền kết quả vào checklist event. |
 | [`jira-bug-manager`](skills/jira-bug-manager/SKILL.md) | Tạo bug và close bug trên Jira (nhiều dự án) qua connector Atlassian, luôn xác nhận trước khi ghi. |
 | [`jira-bug-checklist-sync`](skills/jira-bug-checklist-sync/SKILL.md) | Đối chiếu bug Jira với checklist Google Sheet: điền kết quả + bug key, bổ sung case cho bug chưa có case. |
@@ -20,7 +20,7 @@ QC_Skill/
 ├── README.md
 └── skills/
     ├── qc-assistant/            (SKILL.md, references/, scripts/)
-    ├── device-test-runner/
+    ├── mtd-device-test/
     ├── firebase-event-playtest/
     ├── jira-bug-manager/        (SKILL.md, references/projects.md)
     ├── jira-bug-checklist-sync/
@@ -67,7 +67,7 @@ Các skill đã được làm chung, không gắn với dự án cụ thể. Ch�
 | `<CLOUD_ID>`, `<your-site>` | cloudId và tên site Atlassian | như trên, và `jira-bug-manager/references/projects.md` |
 | `<FOLDER_ID>`, `<SHEET_ID>` | Thư mục Drive / file Google Sheet của team | `qc-assistant/references/` |
 | `<PAGE_ID>` | Trang Confluence cha chứa tài liệu dự án | `qc-assistant/SKILL.md` |
-| `~/QA/runs` | Thư mục trao đổi kết quả chạy test | `device-test-runner`, `firebase-event-playtest` |
+| `~/QA/runs` | Thư mục trao đổi kết quả chạy test | `mtd-device-test`, `firebase-event-playtest` |
 
 Nên bắt đầu bằng `jira-bug-manager/references/projects.md`: điền project mặc định, board, workflow.
 
@@ -75,7 +75,7 @@ Nên bắt đầu bằng `jira-bug-manager/references/projects.md`: điền proj
 
 - **Connector Atlassian (Jira/Confluence)**: `jira-bug-manager`, `jira-bug-checklist-sync`, `build-status-report`, `qc-assistant` (tuỳ chọn).
 - **Connector Google Drive / Sheets**: `qc-assistant`, `jira-bug-checklist-sync`, `build-status-report`.
-- **adb + mobile MCP + thiết bị Android**: `device-test-runner`, `firebase-event-playtest`.
+- **adb + mobile MCP + thiết bị Android**: `mtd-device-test`, `firebase-event-playtest`.
 - **Python 3 (+ openpyxl)**: script trong `qc-assistant/scripts/`.
 
 ## Lưu ý khi đóng góp
